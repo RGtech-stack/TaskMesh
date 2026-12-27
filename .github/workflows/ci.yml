@@ -21,7 +21,7 @@ jobs:
       PGPASSWORD: ci-${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Install PostgreSQL client
