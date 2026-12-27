@@ -20,7 +20,7 @@ jobs:
       TASKMESH_TEST_DB_URL: postgres://taskmesh:ci-${{ github.run_id }}@127.0.0.1:5432/taskmesh_test?sslmode=disable
       PGPASSWORD: ci-${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
