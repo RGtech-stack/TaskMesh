@@ -1,6 +1,6 @@
 # TaskMesh
 
-[![ci](https://github.com/<your-username>/taskmesh/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/taskmesh/actions/workflows/ci.yml)
+[![ci](https://github.com/RGtech-stack/TaskMesh/actions/workflows/ci.yml/badge.svg)](https://github.com/RGtech-stack/TaskMesh/actions/workflows/ci.yml)
 
 A job scheduler written in Go on PostgreSQL. Clients submit jobs over HTTP, and a pool of workers claims and runs them. The goal is that a worker can crash in the middle of a job without losing it, and that two workers do not run the same job at the same time unless a worker's lease has expired.
 
