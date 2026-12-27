@@ -3,7 +3,14 @@
 !.env.example
 bin/
 logs/
+data/
 *.exe
 *.db
+*.parquet
+*.safetensors
+*.gguf
+*.onnx
+*.pt
+*.pth
 *.log
 .vscode/
