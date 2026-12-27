@@ -1,0 +1,39 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: taskmesh
+          POSTGRES_PASSWORD: ci-${{ github.run_id }}
+          POSTGRES_DB: taskmesh_test
+        ports: ["127.0.0.1:5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U taskmesh"
+          --health-interval 5s
+          --health-retries 10
+    env:
+      TASKMESH_TEST_DB_URL: postgres://taskmesh:ci-${{ github.run_id }}@127.0.0.1:5432/taskmesh_test?sslmode=disable
+      PGPASSWORD: ci-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install PostgreSQL client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migrations
+        run: |
+          for f in migrations/*.sql; do
+            psql -h 127.0.0.1 -U taskmesh -d taskmesh_test -v ON_ERROR_STOP=1 -f "$f"
+          done
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - name: Vulnerability scan
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@latest
+          govulncheck ./...
